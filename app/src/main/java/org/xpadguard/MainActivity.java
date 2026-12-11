@@ -22,7 +22,7 @@ public class MainActivity extends Activity {
  LinearLayout root=new LinearLayout(this);root.setOrientation(LinearLayout.VERTICAL);root.setPadding(dp(20),dp(48),dp(20),dp(48));root.setBackgroundColor(0xff111827);root.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);scroll.addView(root);setContentView(scroll);
  TextView title=text(root,"XPAD Connection Guard",25);title.setTextDirection(View.TEXT_DIRECTION_LTR);title.setTextColor(0xffa7f3d0);
  text(root,"Infinix XPAD 20 • XBUDS H5 (XE36)",16).setTextDirection(View.TEXT_DIRECTION_LTR);
- text(root,"نسخة تشخيصية 0.1 — مجانية، بدون روت أو إنترنت أو تعديل الفيرموير.",15);
+ text(root,"نسخة تشخيصية 0.2 — Fast Debug — مجانية، بدون روت أو إنترنت أو تعديل الفيرموير.",15);
  status=text(root,"",18);state=text(root,"",15);state.setTextDirection(View.TEXT_DIRECTION_LTR);state.setTextIsSelectable(true);
  start=button(root,"ابدأ مراقبة الاتصال",v->startMonitor());
  stop=button(root,"أوقف المراقبة",v->{stopService(new Intent(this,MonitorService.class));update();});
@@ -34,7 +34,7 @@ public class MainActivity extends Activity {
  button(root,"مشاركة التقرير النصي",v->share());
  button(root,"مسح السجل",v->{if(MonitorService.running){toast("أوقف المراقبة أولًا");return;}new File(getFilesDir(),MonitorService.LOG).delete();new File(getFilesDir(),MonitorService.LOG+".old").delete();update();});
  log=text(root,"",12);log.setTextDirection(View.TEXT_DIRECTION_LTR);log.setTextIsSelectable(true);log.setTypeface(android.graphics.Typeface.MONOSPACE);
- text(root,"شغّل المراقبة ثم الموسيقى. عند تكرار الفصل، شارك التقرير. التطبيق لا يضمن منع الانقطاع أو إصلاح تعريفات النظام.",14);
+ text(root,"شغّل المراقبة ثم الفيديو أو اللعبة. عند تكرار الفصل، شارك التقرير بعد عودة الاتصال. التطبيق لا يضمن منع الانقطاع أو إصلاح تعريفات النظام.",14);
  }
  private int dp(int n){return Math.round(n*getResources().getDisplayMetrics().density);}
  private TextView text(LinearLayout r,String s,int size){TextView t=new TextView(this);t.setText(s);t.setTextSize(size);t.setTextColor(0xffe5e7eb);t.setPadding(0,dp(8),0,dp(8));r.addView(t,new LinearLayout.LayoutParams(-1,-2));return t;}
